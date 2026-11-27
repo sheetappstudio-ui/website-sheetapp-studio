@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --sa-canvas: #ffffff;
+  --sa-surface: #f8fafc;
+  --sa-ink: #0f172a;
+  --sa-ink-soft: #475569;
+  --sa-emerald: #10b981;
+  --sa-cyan: #06b6d4;
+  --sa-violet: #8b5cf6;
+  --sa-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: var(--sa-ink);
+  background-color: var(--sa-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--sa-canvas);
+  color: var(--sa-ink);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #064e3b;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--sa-emerald);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sa-emerald);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbar themed to Aurora canvas */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f8fafc;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Aurora ambient mesh planes */
+.aurora-mesh {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(62% 52% at 14% 8%, rgba(16, 185, 129, 0.14) 0%, transparent 65%),
+    radial-gradient(54% 48% at 86% 12%, rgba(6, 182, 212, 0.14) 0%, transparent 65%),
+    radial-gradient(56% 52% at 54% 88%, rgba(139, 92, 246, 0.11) 0%, transparent 68%);
+}
+
+.aurora-band {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(48% 80% at 8% 20%, rgba(16, 185, 129, 0.11) 0%, transparent 70%),
+    radial-gradient(44% 75% at 92% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 70%),
+    radial-gradient(40% 60% at 52% 45%, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+}
+
+/* Scroll-craft restrained entrance */
+.reveal-step {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 540ms var(--sa-ease-out),
+    transform 540ms var(--sa-ease-out);
+}
+
+.reveal-step[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-step {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
